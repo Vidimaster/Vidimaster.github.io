@@ -22,17 +22,16 @@
 <div class="wrap">
   <header class="top">
     <div class="brand">{{ site.title }}<small>{{ site.tagline }}</small></div>
-    <nav class="topnav">
+    <!-- <nav class="topnav">
       <a href="{{ "/" | relative_url }}">Записи</a>
-      <a href="mailto:{{ site.email }}">Связь</a>
-    </nav>
+    </nav> -->
   </header>
 
   {{ content }}
 
   <footer class="bot">
-    <div>© {{ site.time | date: "%Y" }} {{ site.title }} · снимки состояний и проверенные детали</div>
-    <div><a href="mailto:{{ site.email }}">почта</a> · <a href="#">Telegram</a> · <a href="{{ site.github }}">GitHub</a></div>
+    <div>© {{ site.time | date: "%Y" }} {{ site.title }} · снимки состояний проектов</div>
+    <div><a href="mailto:{{ site.email }}">vidimaster@yandex.com</a> · <a href="{{ site.github }}">GitHub</a></div>
   </footer>
 </div>
 

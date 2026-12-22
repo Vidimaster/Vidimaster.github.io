@@ -1,5 +1,5 @@
 title: "ИНВЕНТАРЬ АРТЕФАКТОВ"
-tagline: "записи о проектах и деталях"
+tagline: "записи о проектах"
 description: "Здесь остаются снимки состояний и проверенные детали: то, что доехало из проекта в проект и потому доказало право на запись."
 
 # TODO: замените ВАШ-ЛОГИН на реальный логин GitHub
@@ -9,7 +9,7 @@ url: "https://vidimaster.github.io"
 baseurl: ""
 
 email: "vidimaster@yandex.com"
-github: "https://github.com/vidimaster"
+github: "https://github.com/Vidimaster"
 
 markdown: kramdown
 permalink: /:year/:month/:day/:title.html
