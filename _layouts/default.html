@@ -1,19 +1,57 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | default: site.title }}</title>
-  <link rel="stylesheet" href="/assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+<link rel="stylesheet" href="{{ "/assets/css/style.css" | relative_url }}">
+{% include analytics.html %}
 </head>
 <body>
-  <div class="nebula n1"></div>
-  <div class="nebula n2"></div>
-  <header class="site-header">
-    <h1 class="site-title">{{ site.title }}</h1>
+
+<div class="cosmos" aria-hidden="true">
+  <div class="neb n1"></div><div class="neb n2"></div>
+  <div class="neb n3"></div><div class="neb n4"></div>
+  <div class="stars"></div><div class="stars2"></div>
+  <div class="orbit o1"><div class="comet"><div class="orb-body"></div><div class="orb-core"></div></div><div class="segwrap sw1"><i class="seg"></i></div><div class="segwrap sw2"><i class="seg"></i></div><div class="segwrap sw3"><i class="seg"></i></div><div class="segwrap sw4"><i class="seg"></i></div><div class="segwrap sw5"><i class="seg"></i></div><div class="segwrap sw6"><i class="seg"></i></div><div class="segwrap sw7"><i class="seg"></i></div><div class="segwrap sw8"><i class="seg"></i></div><div class="segwrap sw9"><i class="seg"></i></div></div>
+  <div class="orbit o2 c-big"><div class="comet"><div class="orb-body"></div><div class="orb-core"></div></div><div class="segwrap sw1"><i class="seg"></i></div><div class="segwrap sw2"><i class="seg"></i></div><div class="segwrap sw3"><i class="seg"></i></div><div class="segwrap sw4"><i class="seg"></i></div><div class="segwrap sw5"><i class="seg"></i></div><div class="segwrap sw6"><i class="seg"></i></div><div class="segwrap sw7"><i class="seg"></i></div><div class="segwrap sw8"><i class="seg"></i></div><div class="segwrap sw9"><i class="seg"></i></div></div>
+  <div class="orbit o3 c-small"><div class="comet"><div class="orb-body"></div><div class="orb-core"></div></div><div class="segwrap sw1"><i class="seg"></i></div><div class="segwrap sw2"><i class="seg"></i></div><div class="segwrap sw3"><i class="seg"></i></div><div class="segwrap sw4"><i class="seg"></i></div><div class="segwrap sw5"><i class="seg"></i></div><div class="segwrap sw6"><i class="seg"></i></div><div class="segwrap sw7"><i class="seg"></i></div><div class="segwrap sw8"><i class="seg"></i></div><div class="segwrap sw9"><i class="seg"></i></div></div>
+  <div class="orbit o4 c-small"><div class="comet"><div class="orb-body"></div><div class="orb-core"></div></div><div class="segwrap sw1"><i class="seg"></i></div><div class="segwrap sw2"><i class="seg"></i></div><div class="segwrap sw3"><i class="seg"></i></div><div class="segwrap sw4"><i class="seg"></i></div><div class="segwrap sw5"><i class="seg"></i></div><div class="segwrap sw6"><i class="seg"></i></div><div class="segwrap sw7"><i class="seg"></i></div><div class="segwrap sw8"><i class="seg"></i></div><div class="segwrap sw9"><i class="seg"></i></div></div>
+</div>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">{{ site.title }}<small>{{ site.tagline }}</small></div>
+    <nav class="topnav">
+      <a href="{{ "/" | relative_url }}">Записи</a>
+      <a href="mailto:{{ site.email }}">Связь</a>
+    </nav>
   </header>
-  <main class="container">
-    {{ content }}
-  </main>
+
+  {{ content }}
+
+  <footer class="bot">
+    <div>© {{ site.time | date: "%Y" }} {{ site.title }} · снимки состояний и проверенные детали</div>
+    <div><a href="mailto:{{ site.email }}">почта</a> · <a href="#">Telegram</a> · <a href="{{ site.github }}">GitHub</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.rise');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('on')});return}
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        var el=e.target,i=+el.dataset.i||0;
+        setTimeout(function(){el.classList.add('on')},i*90);
+        io.unobserve(el);
+      }
+    });
+  },{threshold:.12});
+  els.forEach(function(e,i){e.dataset.i=i%3;io.observe(e)});
+  setTimeout(function(){els.forEach(function(e){e.classList.add('on')})},2500);
+})();
+</script>
 </body>
 </html>

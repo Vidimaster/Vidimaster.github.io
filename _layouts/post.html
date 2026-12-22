@@ -1,10 +1,9 @@
 ---
 layout: default
 ---
-<article class="post">
-  <h1 class="post-title">{{ page.title }}</h1>
-  <p class="post-date">{{ page.date | date: "%d.%m.%Y" }}</p>
-  <div class="post-content">
-    {{ content }}
-  </div>
-</article>
+<article class="gframe" style="margin-top:28px"><div class="inner art">
+  <span class="c-date">{{ page.date | date: "%d.%m.%Y" }} · {{ page.category }}</span>
+  <h1 class="p-title">{{ page.title }}</h1>
+  {{ content }}
+  <a class="btn" href="{{ "/" | relative_url }}">Все записи</a>
+</div></article>

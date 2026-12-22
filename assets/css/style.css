@@ -1,119 +1,231 @@
-:root {
-  --bg: #06060e;
-  --panel: #141c3a;
-  --panel-hi: #1b2344;
-  --gold: #f0c05a;
-  --gold-hi: #fff6d8;
-  --text: #e8e4f0;
-  --muted: #9a94c0;
+:root{
+  --bg:#04040a;
+  --ink:#e8e4d8;
+  --dim:#a89f8a;
+  --gold:#f0c05a;
+  --gold-deep:#b9832a;
+  --gold-hi:#ffe9a8;
+  --card:#0a0e20;
+  --card-hover:#1a1830;
+  --line:rgba(240,192,90,.45);
 }
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"PT Sans",Arial,sans-serif;
+  font-size:16px;line-height:1.55;
+  overflow-x:hidden;min-height:100vh;
+}
+a{color:var(--gold);text-decoration:none}
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* ===== фон: почти чёрный + золотые туманности ===== */
+.cosmos{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.neb{position:absolute;border-radius:50%;filter:blur(60px);mix-blend-mode:screen}
+.n1{width:70vw;height:52vw;left:-18vw;top:-14vw;
+  background:radial-gradient(circle,rgba(190,120,30,.30),rgba(120,70,20,.14) 45%,transparent 70%);
+  animation:nebPulse 36s ease-in-out infinite}
+.n2{width:64vw;height:48vw;right:-20vw;top:6vw;
+  background:radial-gradient(circle,rgba(240,190,80,.22),rgba(150,90,25,.10) 50%,transparent 72%);
+  animation:nebPulse 42s ease-in-out infinite reverse}
+.n3{width:80vw;height:56vw;left:14vw;bottom:-24vw;
+  background:radial-gradient(circle,rgba(160,110,60,.20),rgba(70,50,90,.10) 50%,transparent 75%);
+  animation:nebPulse 48s ease-in-out infinite}
+.n4{width:40vw;height:30vw;right:8vw;bottom:-8vw;
+  background:radial-gradient(circle,rgba(220,160,50,.18),transparent 70%);
+  animation:nebPulse 30s ease-in-out infinite reverse}
+@keyframes nebPulse{
+  0%,100%{opacity:.45;transform:scale(1)}
+  50%{opacity:.95;transform:scale(1.12)}
+}
+/* звёзды */
+.stars,.stars2{position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%,#fff,transparent),
+    radial-gradient(1px 1px at 34% 68%,#ffe9c0,transparent),
+    radial-gradient(1.5px 1.5px at 58% 14%,#fff,transparent),
+    radial-gradient(1px 1px at 76% 44%,#ffe9c0,transparent),
+    radial-gradient(1px 1px at 88% 78%,#fff,transparent),
+    radial-gradient(1.5px 1.5px at 22% 84%,#fff,transparent),
+    radial-gradient(1px 1px at 46% 40%,#ffe9c0,transparent),
+    radial-gradient(1px 1px at 66% 90%,#fff,transparent);
+  opacity:.7;animation:twinkle 9s ease-in-out infinite}
+.stars2{transform:scaleX(-1) scaleY(-.6);opacity:.4;animation-duration:13s}
+@keyframes twinkle{0%,100%{opacity:.7}50%{opacity:.25}}
 
-body {
-  background:
-    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(80,50,160,0.22), transparent 70%),
-    radial-gradient(ellipse 50% 40% at 80% 60%, rgba(180,120,50,0.16), transparent 70%),
-    var(--bg);
-  color: var(--text);
-  font-family: "Segoe UI", system-ui, sans-serif;
-  min-height: 100vh;
-}
+/* ===== золотые сферы-кометы с сегментным хвостом ===== */
+.orbit{position:absolute;border-radius:50%;pointer-events:none}
+.o1{width:130vmax;height:130vmax;left:-45vmax;top:-38vmax;--d:52s}
+.o2{width:100vmax;height:100vmax;left:-10vmax;top:14vmax;--d:64s;animation-direction:reverse}
+.o3{width:150vmax;height:150vmax;right:-55vmax;top:-52vmax;--d:74s}
+.o4{width:90vmax;height:90vmax;left:24vmax;top:-30vmax;--d:58s}
+.o2 .comet,.o2 .segwrap,.o4 .comet,.o4 .segwrap{animation-direction:reverse}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* хвост: плотная цепочка штрихов-сегментов, каждый летит по той же орбите
+   со сдвигом фазы. Штрих вытянут вдоль касательной орбиты и размыт,
+   соседние звенья перекрываются и сливаются в цельную ленту-хвост */
+.segwrap{position:absolute;inset:0;animation:spin var(--d) linear infinite}
+/* шаг фазы 0.62% оборота (~2.2°): штрихи перекрываются на любой орбите */
+.sw1{animation-delay:calc(var(--d) * -0.9938)}
+.sw2{animation-delay:calc(var(--d) * -0.9876)}
+.sw3{animation-delay:calc(var(--d) * -0.9814)}
+.sw4{animation-delay:calc(var(--d) * -0.9752)}
+.sw5{animation-delay:calc(var(--d) * -0.9690)}
+.sw6{animation-delay:calc(var(--d) * -0.9628)}
+.sw7{animation-delay:calc(var(--d) * -0.9566)}
+.sw8{animation-delay:calc(var(--d) * -0.9504)}
+.sw9{animation-delay:calc(var(--d) * -0.9442)}
+/* сегмент: вертикальный штрих (касательная орбиты);
+   высота, яркость и мягкость спадают с расстоянием от головы */
+.seg{position:absolute;left:0;top:50%;border-radius:50%;
+  width:.9vmax;height:6vmax;margin-top:-3vmax;margin-left:-.45vmax;
+  background:linear-gradient(to bottom,rgba(255,238,180,.92) 0%,rgba(255,214,120,.55) 30%,rgba(240,180,70,.22) 60%,rgba(185,131,42,0) 100%);
+  filter:blur(.55vmax)}
+.segwrap:nth-child(3) .seg{height:4.9vmax;margin-top:-2.45vmax;filter:blur(.62vmax);opacity:.92}
+.segwrap:nth-child(4) .seg{height:3.9vmax;margin-top:-1.95vmax;filter:blur(.72vmax);opacity:.8}
+.segwrap:nth-child(5) .seg{height:3.1vmax;margin-top:-1.55vmax;filter:blur(.84vmax);opacity:.64}
+.segwrap:nth-child(6) .seg{height:2.4vmax;margin-top:-1.2vmax;filter:blur(.98vmax);opacity:.48}
+.segwrap:nth-child(7) .seg{height:1.8vmax;margin-top:-.9vmax;filter:blur(1.12vmax);opacity:.34}
+.segwrap:nth-child(8) .seg{height:1.3vmax;margin-top:-.65vmax;filter:blur(1.24vmax);opacity:.24}
+.segwrap:nth-child(9) .seg{height:.95vmax;margin-top:-.475vmax;filter:blur(1.34vmax);opacity:.16}
+.segwrap:nth-child(10) .seg{height:.65vmax;margin-top:-.325vmax;filter:blur(1.44vmax);opacity:.1}
+/* голова: толстое тело-капсула с ярким ядром, свечение статичное */
+.comet{position:absolute;inset:0;animation:spin var(--d) linear infinite}
+.orb-body{position:absolute;left:0;top:50%;width:1.6vmax;height:3.6vmax;margin-top:-1.8vmax;margin-left:-.8vmax;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,244,200,.95) 0%,rgba(255,214,120,.6) 40%,rgba(240,180,70,0) 78%);
+  filter:blur(.22vmax)}
+.orb-core{position:absolute;left:0;top:50%;width:16px;height:16px;margin-top:-8px;margin-left:-8px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,#fff 0%,var(--gold-hi) 22%,var(--gold) 48%,rgba(185,131,42,0) 75%);
+  box-shadow:0 0 14px 4px rgba(240,192,90,.6),0 0 38px 10px rgba(240,192,90,.2)}
+.c-big .orb-core{width:24px;height:24px;margin-top:-12px;margin-left:-12px}
+.c-big .orb-body{width:2.1vmax;height:4.8vmax;margin-top:-2.4vmax;margin-left:-1.05vmax}
+.c-big .seg{width:1.3vmax;margin-left:-.65vmax}
+.c-small .orb-core{width:11px;height:11px;margin-top:-5.5px}
+.c-small .orb-body{width:1.15vmax;height:2.5vmax;margin-top:-1.25vmax;margin-left:-.575vmax}
+.c-small .seg{width:.75vmax}
 
-.nebula { position: fixed; inset: 0; pointer-events: none; z-index: -1;
-  animation: pulse 34s ease-in-out infinite alternate; }
-.nebula.n1 { background: radial-gradient(circle at 25% 35%, rgba(120,70,200,0.10), transparent 55%); }
-.nebula.n2 { background: radial-gradient(circle at 75% 60%, rgba(200,140,60,0.08), transparent 55%);
-  animation-duration: 44s; animation-direction: alternate-reverse; }
-@keyframes pulse { from { opacity: 0.75; } to { opacity: 1.15; } }
 
-.site-header { padding: 40px 20px 24px; text-align: center; }
-.site-title {
-  font-size: 2rem; letter-spacing: 0.14em; text-transform: uppercase;
-  background: linear-gradient(180deg, #fff 0%, var(--gold-hi) 30%, var(--gold) 60%, #8a5a1a 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
+/* ===== каркас страницы ===== */
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{display:flex;align-items:baseline;justify-content:space-between;
+  padding:34px 4px 22px;gap:16px;flex-wrap:wrap}
+.brand{font-size:30px;letter-spacing:.35em;color:var(--gold-hi);
+  text-shadow:0 0 18px rgba(240,192,90,.35)}
+.brand small{display:block;font-size:11px;letter-spacing:.28em;color:var(--dim);margin-top:4px}
+nav.topnav{display:flex;gap:22px;font-size:14px;color:var(--dim)}
+nav.topnav a{color:var(--dim);transition:color .3s}
+nav.topnav a:hover{color:var(--gold-hi)}
 
-.container { max-width: 960px; margin: 0 auto; padding: 0 16px 60px; }
+/* золотая рамка с бликом: статичная, той же яркости, что у карточек */
+.gframe{position:relative;border-radius:14px;padding:3px;
+  background:linear-gradient(135deg,#f5c25a 0%,#ffd982 25%,#fff6d8 40%,#ffffff 50%,#fff6d8 60%,#ffd982 75%,#f5c25a 100%)}
+.gframe::before{content:"";position:absolute;left:50%;top:0;width:60px;height:6px;margin-left:-30px;
+  border-radius:50%;background:radial-gradient(ellipse at center,#fff 0%,rgba(255,244,205,.92) 35%,rgba(240,192,90,0) 75%);
+  filter:blur(1.5px);pointer-events:none}
+.inner{border-radius:11px;background:linear-gradient(165deg,#1e2a52,#161c3d)}
 
-/* Контейнер с золотой рамкой */
-.hero, .post {
-  background: var(--panel-hi);
-  border: 3px solid transparent;
-  border-radius: 14px;
-  padding: 28px;
-  margin-bottom: 28px;
-  position: relative;
-  background-clip: padding-box;
-}
-.hero::before, .post::before {
-  content: ""; position: absolute; inset: -3px; border-radius: 16px; z-index: -1;
-  background: linear-gradient(180deg, var(--gold) 0%, #8a5a1a 45%, var(--gold-hi) 49%, var(--gold) 53%, #8a5a1a 100%);
-}
-.hero::after, .post::after {
-  content: ""; position: absolute; top: -3px; left: 50%; transform: translateX(-50%);
-  width: 60px; height: 6px; border-radius: 6px; filter: blur(2px);
-  background: radial-gradient(ellipse, rgba(255,255,255,0.95), transparent 75%);
-}
+/* главный контейнер */
+.hero{padding:26px 28px}
+.hero h1{font-size:24px;color:var(--ink);font-weight:400}
+.hero h1 b{color:var(--gold-hi);font-weight:600}
+.hero p{color:var(--dim);margin-top:8px;max-width:64ch}
 
-/* Галерея карточек */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
-.card {
-  display: flex; flex-direction: column; text-decoration: none; color: inherit;
-  background: var(--panel-hi);
-  border: 3px solid transparent;
-  border-radius: 12px; overflow: hidden; position: relative;
-  transition: transform 0.35s ease, background 0.35s ease, box-shadow 0.35s ease;
-}
-.card::before {
-  content: ""; position: absolute; inset: -3px; border-radius: 14px; z-index: -1;
-  background: linear-gradient(180deg, var(--gold) 0%, #8a5a1a 45%, var(--gold-hi) 49%, var(--gold) 53%, #8a5a1a 100%);
-}
-.card::after {
-  content: ""; position: absolute; top: -3px; left: 50%; transform: translateX(-50%);
-  width: 40px; height: 5px; border-radius: 5px; filter: blur(2px);
-  background: radial-gradient(ellipse, rgba(255,255,255,0.95), transparent 75%);
-}
-.card:hover {
-  transform: translateY(-13px);
-  background: linear-gradient(160deg, #2a3050 0%, var(--panel) 100%);
-  box-shadow: 0 14px 34px rgba(240,192,90,0.22);
-}
-.card-img { height: 150px; overflow: hidden; background: #0a0f24; }
-.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.card-body { padding: 16px; }
-.card-body h3 { font-size: 1.05rem; margin-bottom: 8px; }
-.card-body p { color: var(--muted); font-size: 0.88rem; line-height: 1.45; }
+/* ===== галерея ===== */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;padding:8px 0 6px}
+/* рамка карточки — статичный яркий золотой градиент с белой точкой блеска (без пульсации) */
+.cell{position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(160deg,#1e2a52,#161c3d);
+  transition:transform .45s cubic-bezier(.2,.7,.3,1),background .45s,box-shadow .45s;
+  will-change:transform}
+.cell::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;
+  background:linear-gradient(135deg,#f5c25a 0%,#ffd982 25%,#fff6d8 40%,#ffffff 50%,#fff6d8 60%,#ffd982 75%,#f5c25a 100%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  transition:filter .45s}
+/* белая точка блеска по центру верхней грани — постоянная, не мигает */
+.cell::before{content:"";position:absolute;left:50%;top:0;width:64px;height:6px;margin-left:-32px;z-index:2;
+  border-radius:50%;pointer-events:none;
+  background:radial-gradient(ellipse at center,#fff 0%,rgba(255,244,205,.9) 35%,rgba(240,192,90,0) 75%);
+  filter:blur(1.5px)}
+.cell:hover{
+  transform:translateY(-13px);
+  background:linear-gradient(160deg,#3d2f10,#463313);
+  box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 30px rgba(240,192,90,.30) inset,0 8px 26px rgba(240,180,70,.16)}
+.cell:hover::after{filter:brightness(1.12)}
+.cell:hover .c-title{color:var(--gold-hi)}
+.cell:hover .read{background:linear-gradient(135deg,rgba(240,192,90,.85),rgba(185,131,42,.85));color:#140d02;
+  box-shadow:0 0 14px rgba(240,192,90,.35)}
+.c-img{aspect-ratio:16/10;width:100%;display:block;object-fit:cover;
+  border-bottom:1px solid rgba(240,192,90,.35)}
+.c-body{display:flex;flex-direction:column;gap:8px;padding:16px 18px 18px;flex:1}
+.c-date{font-size:12px;letter-spacing:.12em;color:var(--dim);text-transform:uppercase}
+.c-title{font-size:18px;color:var(--ink);transition:color .4s}
+.c-title a{color:inherit}
+.c-ex{color:var(--dim);font-size:14px;flex:1}
+.read{align-self:flex-start;margin-top:10px;padding:8px 20px;border-radius:10px;font-size:13px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--gold);
+  border:1px solid rgba(240,192,90,.5);background:rgba(240,192,90,.06);
+  transition:background .4s,color .4s,box-shadow .4s}
 
-/* Пагинация */
-.pagination { display: flex; justify-content: center; gap: 10px; margin-top: 36px; }
-.page-link {
-  display: inline-block; min-width: 38px; padding: 8px 12px; text-align: center;
-  color: var(--muted); text-decoration: none;
-  border: 2px solid transparent; border-radius: 8px; position: relative;
-  background: var(--panel);
-}
-.page-link.active {
-  color: var(--gold-hi); border-color: var(--gold);
-  background: var(--panel-hi);
-}
-.page-link:hover { color: var(--gold-hi); }
+/* ===== пагинация ===== */
+.pager{display:flex;justify-content:center;align-items:center;gap:10px;padding:26px 0 8px;flex-wrap:wrap}
+.pager a,.pager span{min-width:42px;height:42px;display:inline-flex;align-items:center;justify-content:center;
+  padding:0 12px;border-radius:10px;font-size:14px;color:var(--gold);
+  border:1px solid rgba(240,192,90,.4);background:rgba(10,12,26,.8);
+  transition:background .3s,color .3s,transform .3s,box-shadow .3s}
+.pager a:hover{transform:translateY(-4px);background:rgba(240,192,90,.14);
+  box-shadow:0 0 14px rgba(240,192,90,.25)}
+.pager .cur{color:#140d02;font-weight:700;
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold-deep));
+  box-shadow:0 0 16px rgba(240,192,90,.4)}
+.pager .off{opacity:.35;cursor:default}
+.pager .dots{border:none;background:none;color:var(--dim);min-width:auto;padding:0 2px}
 
-/* Стиль статьи */
-.post-title { font-size: 1.6rem; margin-bottom: 8px; }
-.post-date { color: var(--muted); font-size: 0.85rem; margin-bottom: 20px; }
-.post-content { line-height: 1.65; }
-.post-content p { margin-bottom: 14px; }
-.post-content h2 { margin: 22px 0 10px; color: var(--gold-hi); }
+/* ===== статья ===== */
+.art{padding:26px 28px}
+.art h1.p-title{font-size:22px;font-weight:400;color:var(--gold-hi);margin:6px 0 14px}
+.art h2{font-size:20px;font-weight:400;color:var(--gold-hi);margin:26px 0 12px}
+.art p{margin:12px 0;color:var(--ink);max-width:72ch}
+.art p.mut{color:var(--dim)}
+.art ul,.art ol{margin:12px 0 12px 22px;color:var(--ink)}
+.art blockquote{margin:14px 0;padding:10px 16px;border-left:3px solid rgba(240,192,90,.5);
+  background:rgba(240,192,90,.06);border-radius:0 8px 8px 0;color:var(--dim)}
+figure.part{margin:18px 0;padding:0;max-width:560px}
+figure.part img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;
+  filter:drop-shadow(0 8px 22px rgba(0,0,0,.6));
+  border-bottom:2px solid rgba(240,192,90,.65);border-radius:6px}
+figure.part figcaption{font-size:13px;color:var(--dim);margin-top:8px}
+code{font-family:"Cascadia Mono",Consolas,monospace;font-size:14px;background:rgba(240,192,90,.10);
+  padding:2px 7px;border-radius:6px;color:var(--gold-hi)}
+pre{margin:14px 0;padding:14px 16px;border-radius:10px;background:rgba(6,8,20,.9);
+  border:1px solid rgba(240,192,90,.3);overflow-x:auto}
+pre code{background:none;padding:0}
 
-/* Иллюстрации в тексте: БЕЗ золотой рамки — тень и тонкая граница снизу */
-.post-content img {
-  display: block; max-width: 100%; border-radius: 8px; margin: 18px auto;
-  box-shadow: 0 10px 26px rgba(0,0,0,0.55);
-  border-bottom: 2px solid rgba(240,192,90,0.45);
+/* кнопка */
+.btn{display:inline-block;margin-top:14px;padding:11px 30px;border-radius:12px;font-size:14px;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--gold);cursor:pointer;
+  background:linear-gradient(160deg,rgba(12,16,34,.9),rgba(9,11,26,.9));
+  transition:transform .35s,background .35s,color .35s,box-shadow .35s}
+.btn:hover{transform:translateY(-5px);color:#140d02;
+  background:linear-gradient(135deg,var(--gold-hi),var(--gold-deep));
+  box-shadow:0 8px 24px rgba(240,180,70,.28)}
+
+/* подвал */
+footer.bot{margin:34px 0 44px;padding-top:22px;border-top:1px solid rgba(240,192,90,.25);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;color:var(--dim);font-size:14px}
+footer.bot a{color:var(--gold)}
+
+/* появление при прокрутке */
+.rise{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.rise.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .neb,.stars,.stars2,.comet,.segwrap,.gframe,.gframe::before{animation:none!important}
+  .rise{opacity:1;transform:none;transition:none}
+  .cell,.cell::after,.btn,.pager a{transition:none}
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .nebula { animation: none; }
-  .card { transition: none; }
+@media (max-width:640px){
+  .gal{grid-template-columns:1fr}
+  .hero h1{font-size:20px}
 }

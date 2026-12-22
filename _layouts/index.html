@@ -1,37 +1,41 @@
 ---
 layout: default
 ---
-<div class="hero">
-  <h2>Проекты</h2>
-  <p>Снимки работ и части инструментария. Записывается только то, что touches.</p>
-</div>
-<div class="gallery">
-  {% for post in paginator.posts %}
-  <a class="card" href="{{ post.url }}">
-    {% if post.cover %}
-    <div class="card-img"><img src="{{ post.cover }}" alt=""></div>
-    {% endif %}
-    <div class="card-body">
-      <h3>{{ post.title }}</h3>
-      <p>{{ post.excerpt | strip_html | truncate: 140 }}</p>
+<div class="gframe"><div class="inner hero">
+  <h1>Лабораторная <b>осадочная летопись</b> проектов</h1>
+  <p>{{ site.description }}</p>
+</div></div>
+
+<section class="gal">
+{% for post in paginator.posts %}
+  <article class="cell rise">
+    <img class="c-img" alt="Обложка записи" src="{{ post.cover | relative_url }}">
+    <div class="c-body">
+      <span class="c-date">{{ post.date | date: "%d.%m.%Y" }} · {{ post.category }}</span>
+      <h2 class="c-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p class="c-ex">{{ post.excerpt | strip_html | truncate: 140 }}</p>
+      <a class="read" href="{{ post.url | relative_url }}">Читать</a>
     </div>
-  </a>
-  {% endfor %}
-</div>
-{% if paginator.total_pages > 1 %}
-<nav class="pagination">
-  {% if paginator.previous_page %}
-    <a class="page-link prev" href="{{ paginator.previous_page_path }}">←</a>
-  {% endif %}
-  {% for p in (1..paginator.total_pages) %}
-    {% if p == paginator.page %}
-      <span class="page-link active">{{ p }}</span>
-    {% else %}
-      <a class="page-link" href="{{ site.paginate_path | replace: ':num', p }}">{{ p }}</a>
-    {% endif %}
-  {% endfor %}
-  {% if paginator.next_page %}
-    <a class="page-link next" href="{{ paginator.next_page_path }}">→</a>
-  {% endif %}
-</nav>
+  </article>
+{% endfor %}
+</section>
+
+<nav class="pager" aria-label="Страницы записей">
+{% if paginator.previous_page %}
+  <a href="{{ paginator.previous_page_path | relative_url }}" aria-label="Назад">←</a>
+{% else %}
+  <span class="off" aria-label="Назад">←</span>
 {% endif %}
+{% for p in (1..paginator.total_pages) %}
+  {% if p == paginator.page %}
+    <span class="cur">{{ p }}</span>
+  {% elsif p == 1 %}
+    <a href="{{ "/" | relative_url }}">{{ p }}</a>
+  {% else %}
+    <a href="{{ site.paginate_path | replace: ":num", p | relative_url }}">{{ p }}</a>
+  {% endif %}
+{% endfor %}
+{% if paginator.next_page %}
+  <a href="{{ paginator.next_page_path | relative_url }}" aria-label="Вперёд">→</a>
+{% endif %}
+</nav>

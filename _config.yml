@@ -1,8 +1,27 @@
-title: Инвентарь Артефактов
-description: Личные проекты и заметки
-url: "https://Vidimaster.github.io/Artefacts/"
+title: "ИНВЕНТАРЬ АРТЕФАКТОВ"
+tagline: "записи о проектах и деталях"
+description: "Здесь остаются снимки состояний и проверенные детали: то, что доехало из проекта в проект и потому доказало право на запись."
 
+# TODO: замените ВАШ-ЛОГИН на реальный логин GitHub
+url: "https://vidimaster.github.io"
+# baseurl оставлен пустым: сайт живёт в корне логин.github.io.
+# Для второго, проектного сайта впишите baseurl: "/имя-репо" — кит это переживёт без правок.
+baseurl: ""
+
+email: "vidimaster@yandex.com"
+github: "https://github.com/vidimaster"
+
+markdown: kramdown
+permalink: /:year/:month/:day/:title.html
+
+# Пагинация главной страницы
 paginate: 6
 paginate_path: "/page:num/"
+
+# Сборка на GitHub Pages — плагины из базового набора
 plugins:
   - jekyll-paginate
+
+# Локальное исключение
+exclude:
+  - README.md
