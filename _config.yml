@@ -1,0 +1,8 @@
+title: Инвентарь Артефактов
+description: Личные проекты и заметки
+url: "https://Vidimaster.github.io"
+
+paginate: 6
+paginate_path: "/page:num/"
+plugins:
+  - jekyll-paginate
