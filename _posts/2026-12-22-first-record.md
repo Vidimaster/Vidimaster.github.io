@@ -1,6 +1,6 @@
 ---
 title: "Первая запись в Инвентаре"
-date: 2026-22-12
+date: 2026-12-22
 category: devlog
 cover: /assets/img/ava2.png
 excerpt: "Это сайт на Jekyll со статьями об артефактах, законченных проектах."
