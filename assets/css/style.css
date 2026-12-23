@@ -229,3 +229,6 @@ footer.bot a{color:var(--gold)}
   .gal{grid-template-columns:1fr}
   .hero h1{font-size:20px}
 }
+
+.read::after{content:"";position:absolute;inset:0;z-index:0}
+.c-title a{position:relative;z-index:1}
