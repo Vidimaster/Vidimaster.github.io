@@ -150,7 +150,7 @@ nav.topnav a:hover{color:var(--gold-hi)}
   background:radial-gradient(ellipse at center,#fff 0%,rgba(255,244,205,.9) 35%,rgba(240,192,90,0) 75%);
   filter:blur(1.5px)}
 .cell:hover{
-  transform:translateY(-26px);
+  transform:translateY(-13px);
   background:linear-gradient(160deg,#3d2f10,#463313);
   box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 30px rgba(240,192,90,.30) inset,0 8px 26px rgba(240,180,70,.16)}
 .cell:hover::after{filter:brightness(1.12)}
