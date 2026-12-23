@@ -136,7 +136,8 @@ nav.topnav a:hover{color:var(--gold-hi)}
 /* рамка карточки — статичный яркий золотой градиент с белой точкой блеска (без пульсации) */
 .cell{position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;cursor:pointer;
   background:linear-gradient(160deg,#1e2a52,#161c3d);
-  transition:transform .45s cubic-bezier(.2,.7,.3,1),background .45s,box-shadow .45s;
+  transition:transform .45s cubic-bezier(.2,.7,.3,1),opacity .8s ease,background .45s,box-shadow .45s;
+
   will-change:transform}
 .cell::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;pointer-events:none;
   background:linear-gradient(135deg,#f5c25a 0%,#ffd982 25%,#fff6d8 40%,#ffffff 50%,#fff6d8 60%,#ffd982 75%,#f5c25a 100%);
@@ -217,8 +218,8 @@ footer.bot{margin:34px 0 44px;padding-top:22px;border-top:1px solid rgba(240,192
 footer.bot a{color:var(--gold)}
 
 /* появление при прокрутке */
-.rise{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
-.rise.on{opacity:1;transform:none}
+:where(.rise){opacity:0;transform:translateY(26px)}
+:where(.rise.on){opacity:1;transform:none}
 
 @media (prefers-reduced-motion:reduce){
   .neb,.stars,.stars2,.comet,.segwrap,.gframe,.gframe::before{animation:none!important}
