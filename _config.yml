@@ -21,7 +21,10 @@ paginate_path: "/page:num/"
 # Сборка на GitHub Pages — плагины из базового набора
 plugins:
   - jekyll-paginate
-
+  - jekyll-sitemap
+  - jekyll-seo-tag
+  - jekyll-feed
+  
 # Локальное исключение
 exclude:
   - README.md
