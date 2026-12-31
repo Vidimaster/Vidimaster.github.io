@@ -63,6 +63,11 @@ Reqvia — игра в жанре Action RPG. Разработка велась 
   <figcaption>Все эффекты движком частиц</figcaption>
 </figure>
 
+<figure class="part">
+  <img src="{{ "/assets/img/Reqvia/rect4.png" | relative_url }}" alt="Скриншот с облаками">
+  <figcaption>Облака, процедурная генерация, композиция с тайлами</figcaption>
+</figure>
+
 В игре есть динамическая смена суток, освещение (без теней). 
 
 Была написана музыка в Reason 12.
